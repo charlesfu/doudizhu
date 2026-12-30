@@ -1,0 +1,23 @@
+{
+  "name": "doudizhu-online",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "build:shared": "npm --workspace @doudizhu/shared run build",
+    "dev": "npm run build:shared && concurrently -n SERVER,CLIENT -c cyan,green \"npm --workspace @doudizhu/server run dev\" \"npm --workspace @doudizhu/client run dev\"",
+    "build": "npm --workspace @doudizhu/shared run build && npm --workspace @doudizhu/client run build && npm --workspace @doudizhu/server run build",
+    "start": "npm --workspace @doudizhu/server run start",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}

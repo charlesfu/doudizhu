@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* 质感祖母绿绒面牌桌纹理 */
+.felt-table-bg {
+  background-color: #0b3b20;
+  background-image:
+    radial-gradient(ellipse 80% 65% at 50% 45%, rgba(28, 128, 69, 0.72) 0%, rgba(12, 68, 36, 0.9) 58%, rgba(5, 34, 18, 0.98) 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+}
+
+/* 暗金木质桌框边线 */
+.felt-rim-border {
+  box-shadow:
+    inset 0 0 0 2px rgba(245, 158, 11, 0.22),
+    inset 0 0 60px rgba(0, 0, 0, 0.55);
+}
+
+/* 手牌滑动选牌防页面滚动 */
+.hand-touch-zone {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 牌背暗金菱格纹理 */
+.card-back-pattern {
+  background-color: #7f1d1d;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.28) 0%, transparent 65%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(254, 240, 138, 0.16) 0px,
+      rgba(254, 240, 138, 0.16) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(254, 240, 138, 0.16) 0px,
+      rgba(254, 240, 138, 0.16) 2px,
+      transparent 2px,
+      transparent 7px
+    );
+}
+
+.safe-bottom {
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+}
